@@ -17,7 +17,7 @@ LABEL = {"QLearning": "Q-Learning"}
 
 def load():
     runs = {}
-    for f in sorted(glob.glob("results/*_s*.json")):
+    for f in sorted(glob.glob("results/[0-9]*_s[0-9].json")):
         r = json.load(open(f))
         budget = 2 * REF[r["n"]]["bfs_moves"]
         r["train"]["eff_success"] = [int(su and ln <= budget) for su, ln in zip(r["train"]["success"], r["train"]["lengths"])]

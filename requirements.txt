@@ -1,6 +1,7 @@
-gymnasium>=1.0
-stable-baselines3>=2.3
-torch
-numpy
-pandas
-matplotlib
+# Versions the code was last run with; newer minor versions should work.
+gymnasium>=1.0,<2
+stable-baselines3>=2.3,<3
+torch>=2.2
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8

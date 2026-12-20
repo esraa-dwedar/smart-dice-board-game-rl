@@ -248,3 +248,8 @@ def evaluate_all_starts(env: SmartDiceEnv, act_fn):
     succ = [r for r in res if r["success"]]
     return dict(success_rate=len(succ) / len(res),
                 mean_moves=float(np.mean([r["moves"] for r in succ])) if succ else float("nan"))
+
+
+# Register so the env can be created with gym.make("SmartDice-v0", board_size=50, ...)
+if "SmartDice-v0" not in gym.registry:
+    gym.register(id="SmartDice-v0", entry_point="smart_dice_env:SmartDiceEnv")
